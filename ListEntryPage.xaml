@@ -10,9 +10,15 @@
                      Clicked="OnShopListAddedClicked" />
     </ContentPage.ToolbarItems>
     <Grid RowDefinitions="Auto,*" Margin="20" RowSpacing="10">
-       
+        <SearchBar x:Name="searchBar"
+               Grid.Row="0"
+               Placeholder="Search shopping lists..."
+               TextChanged="OnSearchTextChanged" />
 
-        <CollectionView Grid.Row="1"
+        <RefreshView x:Name="refreshView"
+                     Grid.Row="1"
+             Refreshing="OnRefreshing">
+        <CollectionView 
                     x:Name="collectionView"
                     SelectionMode="Single"
                     SelectionChanged="OnSelectionChanged">
@@ -31,6 +37,7 @@
                 </DataTemplate>
             </CollectionView.ItemTemplate>
         </CollectionView>
+        </RefreshView>
     </Grid>
 
 

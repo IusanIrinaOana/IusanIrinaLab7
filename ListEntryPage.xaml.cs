@@ -33,7 +33,37 @@ public partial class ListEntryPage : ContentPage
                 $"Listele nu au putut fi încărcate: {ex.Message}", "OK");
         }
     }
-
+    async void OnSearchTextChanged(object? sender, TextChangedEventArgs e)
+    {
+        try
+        {
+            var text = e.NewTextValue?.Trim() ?? string.Empty;
+            collectionView.ItemsSource = string.IsNullOrEmpty(text)
+                ? await service.GetShopListsAsync()
+                : await service.SearchShopListsAsync(text);
+        }
+        catch (HttpRequestException ex)
+        {
+            await DisplayAlertAsync("Eroare",
+                $"Căutarea a eșuat: {ex.Message}", "OK");
+        }
+    }
+    async void OnRefreshing(object? sender, EventArgs e)
+    {
+        try
+        {
+            collectionView.ItemsSource = await service.GetShopListsAsync();
+        }
+        catch (HttpRequestException ex)
+        {
+            await DisplayAlertAsync("Eroare",
+                $"Listele nu au putut fi reîncărcate: {ex.Message}", "OK");
+        }
+        finally
+        {
+            refreshView.IsRefreshing = false;
+        }
+    }
     async void OnShopListAddedClicked(object? sender, EventArgs e)
     {
         await Shell.Current.GoToAsync(nameof(ListPage), new Dictionary<string, object>
